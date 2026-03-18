@@ -51,4 +51,31 @@ Vec< List<T> * > balanced_move(Vec<List<T> * > v, size_t k)
     delete [] head;
     throw;
   }
+  while (i < v.cap)
+  {
+    if(!v.data[i])
+    {
+      size_t copy_i = i;
+      while(!v.data[copy_i])
+      {
+        copy_i++;
+      }
+      i = copy_i;
+    }
+    auto next_list = v.data[i]->next;
+    v.data[i]->next = nullptr;
+    if (!head[i_r / k])
+    {
+      head[i_r / k] = v.data[i];
+      tail[i_r / k] = v.data[i];
+    }
+    else
+    {
+      tail[i_r / k]->next = v.data[i];
+      tail[i_r / k] = v.data[i];
+    }
+    v.data[i]->next = next_list;
+    i_r++;
+  }
+  return Vec<List<T>*>(head, capacity, capacity);
 }
