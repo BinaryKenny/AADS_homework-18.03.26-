@@ -32,6 +32,23 @@ size_t count(Vec<List<T>*> v)
   return count;
 }
 
+template<class T>
 Vec< List<T> * > balanced_move(Vec<List<T> * > v, size_t k)
 {
+  size_t count = count(v);
+  size_t i = 0;
+  size_t i_r = 0;
+  size_t capacity = count % k ? (count/k + 1) : count/k;
+  List<T> ** head = nullptr;
+  List<T> ** tail = nullptr;
+  try
+  {
+    head = new List<T>*[capacity]{};
+    tail = new List<T>*[capacity]{};
+  }
+  catch(...)
+  {
+    delete [] head;
+    throw;
+  }
 }
